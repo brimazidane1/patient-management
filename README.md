@@ -82,7 +82,7 @@ All external client requests enter through a single entry point (**API Gateway**
 
 Ensure the following tools are installed on your machine:
 1. **JDK 21** (`java --version`)
-2. **Maven 3.9+**
+2. **Maven 3.9++**
 3. **Docker Desktop** (must be running before executing containers)
 4. **LocalStack Desktop / CLI** (with Hobby/Pro Auth Token for ECS, RDS, and MSK simulation)
 5. **AWS CLI v2** (`aws --version`)
