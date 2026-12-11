@@ -1,0 +1,44 @@
+server:
+  port: 4004
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # http://localhost:4004/auth/login
+            # API Gateway -> http://auth-service:4005/login
+            - id: auth-service-route
+              uri: http://host.docker.internal:4005
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+
+            # Route for /api/patients/** to patient-service
+            - id: patient-service-route
+              uri: http://host.docker.internal:4000
+              predicates:
+                - Path=/api/patients/**
+              filters:
+                - StripPrefix=1
+                - JwtValidation # This one get from the filter class that we make JwtValidationGatewayFilterFactory
+
+            # ================= PATIENT SERVICE DOCS =================
+            # Akses JSON: http://localhost:4004/api/docs/patient
+            - id: api-docs-patients
+              uri: http://host.docker.internal:4000
+              predicates:
+                - Path=/api-docs/patients
+              filters:
+                - RewritePath=/api-docs/patients, /v3/api-docs
+
+            # ================= AUTH SERVICE DOCS =================
+            # Akses JSON: http://localhost:4004/api/docs/auth
+            - id: api-docs-auth
+              uri: http://host.docker.internal:4005
+              predicates:
+                - Path=/api-docs/auth
+              filters:
+                - RewritePath=/api-docs/auth, /v3/api-docs

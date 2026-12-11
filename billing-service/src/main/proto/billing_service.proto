@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+// Opsi agar hasil generate kode Java dipecah menjadi beberapa file (lebih rapi)
+option java_multiple_files = true;
+option java_package = "billing";
+
+// Nama Service gRPC
+service BillingService {
+  // Fungsi RPC (Remote Procedure Call)
+  rpc CreateBillingAccount (BillingRequest) returns (BillingResponse);
+}
+
+// Struktur data Request (dari patient-service)
+message BillingRequest {
+  string patientId = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// Struktur data Response (dari billing-service)
+message BillingResponse {
+  string accountId = 1;
+  string status = 2;
+}
