@@ -151,7 +151,7 @@ docker run -d \
   -e KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT,PLAINTEXT:PLAINTEXT \
   -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER \
   -e KAFKA_CFG_INTER_BROKER_LISTENER_NAME=PLAINTEXT \
-  bitnami/kafka:latest
+  apache/kafka:latest
 ```
 
 ### 4. Run Microservices
@@ -254,7 +254,7 @@ docker run -d \
 
 | Variable | Local Docker Value | LocalStack / AWS Value | Description |
 | :--- | :--- | :--- | :--- |
-| `AUTH_SERVICE_URL` | `http://auth-service:4005` | `http://docker.internal` | Base URL used by `JwtValidationGatewayFilterFactory`. |
+| `AUTH_SERVICE_URL` | `http://auth-service:4005` | `http://host.docker.internal` | Base URL used by `JwtValidationGatewayFilterFactory`. |
 | `SPRING_PROFILES_ACTIVE` | *(default)* | `prod` | Switches routing rules to `application-prod.yml`. |
 
 ---
